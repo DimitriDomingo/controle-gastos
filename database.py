@@ -21,3 +21,15 @@ def criar_tabelas(caminho_banco):
 
     conn.commit()
     conn.close()
+
+def adicionar_categoria(caminho_banco, nome):
+    conn = sqlite3.connect(caminho_banco)
+    cursor = conn.cursor()
+    cursor.execute("PRAGMA foreign_keys = ON")
+    cursor.execute("INSERT INTO categorias (nome) VALUES (?)", (nome,))
+    novo_id = cursor.lastrowid
+
+    conn.commit()
+    conn.close()
+
+    return novo_id
