@@ -46,3 +46,11 @@ def test_adicionar_gasto(tmp_path):
 
     assert novo_id == 1
     assert ("Gasolina",) in linhas
+
+
+def test_adicionar_gasto_categoria_inexistente(tmp_path):
+    caminho = tmp_path / "teste.db"
+    criar_tabelas(caminho_banco=caminho)
+
+    with pytest.raises(sqlite3.IntegrityError):
+        adicionar_gasto(caminho, "Gasolina", 25000, "2026-12-16", 1)
