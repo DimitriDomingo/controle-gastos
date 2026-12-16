@@ -33,3 +33,15 @@ def adicionar_categoria(caminho_banco, nome):
     conn.close()
 
     return novo_id
+
+def adicionar_gasto(caminho_banco, descricao, valor, data, categoria_id):
+    conn = sqlite3.connect(caminho_banco)
+    cursor = conn.cursor()
+    cursor.execute("PRAGMA foreign_keys = ON")
+    cursor.execute("INSERT INTO gastos (descricao, valor, data, categoria_id) VALUES (?, ?, ?, ?)", (descricao, valor, data, categoria_id))
+    novo_id = cursor.lastrowid
+
+    conn.commit()
+    conn.close()
+
+    return novo_id
