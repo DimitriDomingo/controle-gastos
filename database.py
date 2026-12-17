@@ -22,6 +22,7 @@ def criar_tabelas(caminho_banco):
     conn.commit()
     conn.close()
 
+
 def adicionar_categoria(caminho_banco, nome):
     conn = sqlite3.connect(caminho_banco)
     cursor = conn.cursor()
@@ -34,14 +35,39 @@ def adicionar_categoria(caminho_banco, nome):
 
     return novo_id
 
+
 def adicionar_gasto(caminho_banco, descricao, valor, data, categoria_id):
     conn = sqlite3.connect(caminho_banco)
     cursor = conn.cursor()
     cursor.execute("PRAGMA foreign_keys = ON")
-    cursor.execute("INSERT INTO gastos (descricao, valor, data, categoria_id) VALUES (?, ?, ?, ?)", (descricao, valor, data, categoria_id))
+    cursor.execute(
+        "INSERT INTO gastos (descricao, valor, data, categoria_id) VALUES (?, ?, ?, ?)",
+        (descricao, valor, data, categoria_id),
+    )
     novo_id = cursor.lastrowid
 
     conn.commit()
     conn.close()
 
     return novo_id
+
+
+def listar_gastos(caminho_banco):
+    conn = sqlite3.connect(caminho_banco)
+    cursor = conn.cursor()
+    cursor.execute("PRAGMA foreign_keys = ON")
+    cursor.execute(
+        """SELECT gastos.id,
+        gastos.descricao,
+        gastos.valor,
+        gastos.data,
+        categorias.nome
+        FROM gastos
+        JOIN categorias ON gastos.categoria_id = categorias.id
+        ORDER BY gastos.data"""
+    )
+    lista_gastos = cursor.fetchall()
+
+    conn.close()
+
+    return lista_gastos
