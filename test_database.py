@@ -1,4 +1,10 @@
-from database import criar_tabelas, adicionar_categoria, adicionar_gasto, listar_gastos
+from database import (
+    criar_tabelas,
+    adicionar_categoria,
+    adicionar_gasto,
+    listar_gastos,
+    total_por_categoria,
+)
 import sqlite3
 import pytest
 
@@ -69,3 +75,18 @@ def test_listar_gastos(tmp_path):
         (2, "Alimentação", 15000, "2026-11-16", "Mercado"),
         (1, "Gasolina", 25000, "2026-12-16", "Transporte"),
     ]
+
+
+def test_total_por_categoria(tmp_path):
+    caminho = tmp_path / "teste.db"
+    criar_tabelas(caminho_banco=caminho)
+    adicionar_categoria(caminho, "Transporte")
+    adicionar_categoria(caminho, "Mercado")
+    adicionar_categoria(caminho, "Lazer")
+    adicionar_gasto(caminho, "Gasolina", 25000, "2026-12-16", 1)
+    adicionar_gasto(caminho, "Uber", 3000, "2026-12-14", 1)
+    adicionar_gasto(caminho, "Alimentação", 15000, "2026-11-16", 2)
+    adicionar_gasto(caminho, "Mercado", 40000, "2026-11-30", 2)
+    lista_total = total_por_categoria(caminho)
+
+    assert lista_total == [("Mercado", 55000), ("Transporte", 28000), ("Lazer", 0)]
