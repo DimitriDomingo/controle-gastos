@@ -1,9 +1,15 @@
 import sqlite3
 
 
-def criar_tabelas(caminho_banco):
+def conectar(caminho_banco):
     conn = sqlite3.connect(caminho_banco)
     conn.execute("PRAGMA foreign_keys = ON")
+
+    return conn
+
+
+def criar_tabelas(caminho_banco):
+    conn = conectar(caminho_banco)
     try:
         with conn:
             conn.execute("""CREATE TABLE IF NOT EXISTS categorias(
@@ -25,8 +31,7 @@ def criar_tabelas(caminho_banco):
 
 
 def adicionar_categoria(caminho_banco, nome):
-    conn = sqlite3.connect(caminho_banco)
-    conn.execute("PRAGMA foreign_keys = ON")
+    conn = conectar(caminho_banco)
     try:
         with conn:
             cursor = conn.execute("INSERT INTO categorias (nome) VALUES (?)", (nome,))
@@ -39,8 +44,7 @@ def adicionar_categoria(caminho_banco, nome):
 
 
 def adicionar_gasto(caminho_banco, descricao, valor, data, categoria_id):
-    conn = sqlite3.connect(caminho_banco)
-    conn.execute("PRAGMA foreign_keys = ON")
+    conn = conectar(caminho_banco)
     try:
         with conn:
             cursor = conn.execute(
@@ -56,8 +60,7 @@ def adicionar_gasto(caminho_banco, descricao, valor, data, categoria_id):
 
 
 def listar_gastos(caminho_banco):
-    conn = sqlite3.connect(caminho_banco)
-    conn.execute("PRAGMA foreign_keys = ON")
+    conn = conectar(caminho_banco)
     try:
         cursor = conn.execute("""SELECT gastos.id,
                         gastos.descricao,
@@ -75,8 +78,7 @@ def listar_gastos(caminho_banco):
 
 
 def total_por_categoria(caminho_banco):
-    conn = sqlite3.connect(caminho_banco)
-    conn.execute("PRAGMA foreign_keys = ON")
+    conn = conectar(caminho_banco)
     try:
         cursor = conn.execute("""SELECT categorias.nome, COALESCE(SUM(gastos.valor), 0)
                         FROM categorias
