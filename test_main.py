@@ -16,7 +16,9 @@ def test_centavos_para_texto():
 
 def test_texto_para_centavos():
     texto_a = texto_para_centavos("25")
-    texto_b = texto_para_centavos("25,50")
+    texto_b = texto_para_centavos("25,10")
+    texto_c = texto_para_centavos("25,5")
 
     assert texto_a == 2500
-    assert texto_b == 2550
+    assert texto_b == 2510
+    assert texto_c == 2550
