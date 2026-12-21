@@ -1,4 +1,4 @@
-from main import (centavos_para_texto,)
+from main import (centavos_para_texto,texto_para_centavos)
 
 def test_centavos_para_texto():
     texto_a = centavos_para_texto(2505)
@@ -12,3 +12,11 @@ def test_centavos_para_texto():
     assert texto_c == "R$ 0,05"
     assert texto_d == "R$ 0,00"
     assert texto_e == "R$ 1,05"
+
+
+def test_texto_para_centavos():
+    texto_a = texto_para_centavos("25")
+    texto_b = texto_para_centavos("25,50")
+
+    assert texto_a == 2500
+    assert texto_b == 2550
