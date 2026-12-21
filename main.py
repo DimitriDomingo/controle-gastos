@@ -15,9 +15,9 @@ def texto_para_centavos(texto):
 
     else:
         if len(lista_texto[1]) > 2:
-            raise ValueError("Centavos devem conter no máximo 2 digitos")
+            raise ValueError("Centavos devem conter no máximo 2 dígitos")
         if not lista_texto[1].isdigit():
-            raise ValueError("Centavos deve conter só números")
+            raise ValueError("Valor inválido. Use o formato 25 ou 25,50")
         
         if len(lista_texto[1]) == 1:
             centavos = int(lista_texto[1] + "0")
@@ -28,6 +28,6 @@ def texto_para_centavos(texto):
         total_centavos = reais_em_centavos + centavos
 
     if total_centavos <= 0:
-        raise ValueError("Valores negativos ou iguas a zero não são aceitos")
+        raise ValueError("Valores negativos ou iguais a zero não são aceitos")
 
     return total_centavos
