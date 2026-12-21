@@ -5,6 +5,7 @@ def centavos_para_texto(total_centavos):
 
     return valor_format
 
+
 def texto_para_centavos(texto):
     lista_texto = texto.split(",")
     if len(lista_texto) == 1:
@@ -13,9 +14,12 @@ def texto_para_centavos(texto):
 
         return centavos
     else:
+        if len(lista_texto[1]) == 1:
+            centavos = int(lista_texto[1] + "0")
+        else:
+            centavos = int(lista_texto[1])
         reais = int(lista_texto[0])
-        reais_a = reais * 100
-        centavos = int(lista_texto[1])
-        total_centavos = reais_a + centavos
+        reais_em_centavos = reais * 100
+        total_centavos = reais_em_centavos + centavos
 
     return total_centavos
