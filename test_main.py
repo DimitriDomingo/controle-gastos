@@ -1,4 +1,6 @@
 from main import (centavos_para_texto,texto_para_centavos)
+import pytest
+
 
 def test_centavos_para_texto():
     texto_a = centavos_para_texto(2505)
@@ -22,3 +24,14 @@ def test_texto_para_centavos():
     assert texto_a == 2500
     assert texto_b == 2510
     assert texto_c == 2550
+
+
+def test_texto_para_centavos_invalido():
+    with pytest.raises(ValueError):
+        texto_para_centavos("25,505")
+
+    with pytest.raises(ValueError):
+        texto_para_centavos("25,-5")
+
+    with pytest.raises(ValueError):
+        texto_para_centavos("0")

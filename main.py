@@ -11,9 +11,14 @@ def texto_para_centavos(texto):
     if len(lista_texto) == 1:
         inteiro = int(texto)
         centavos = inteiro * 100
+        total_centavos = centavos
 
-        return centavos
     else:
+        if len(lista_texto[1]) > 2:
+            raise ValueError("Centavos devem conter no máximo 2 digitos")
+        if not lista_texto[1].isdigit():
+            raise ValueError("Centavos deve conter só números")
+        
         if len(lista_texto[1]) == 1:
             centavos = int(lista_texto[1] + "0")
         else:
@@ -21,5 +26,8 @@ def texto_para_centavos(texto):
         reais = int(lista_texto[0])
         reais_em_centavos = reais * 100
         total_centavos = reais_em_centavos + centavos
+
+    if total_centavos <= 0:
+        raise ValueError("Valores negativos ou iguas a zero não são aceitos")
 
     return total_centavos
