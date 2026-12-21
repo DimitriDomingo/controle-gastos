@@ -7,6 +7,7 @@ def centavos_para_texto(total_centavos):
 
 
 def texto_para_centavos(texto):
+    texto = texto.strip()
     lista_texto = texto.split(",")
     if len(lista_texto) == 1:
         inteiro = int(texto)
