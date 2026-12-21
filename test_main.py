@@ -34,4 +34,7 @@ def test_texto_para_centavos_invalido():
         texto_para_centavos("25,-5")
 
     with pytest.raises(ValueError):
+            texto_para_centavos("25,")
+
+    with pytest.raises(ValueError):
         texto_para_centavos("0")
