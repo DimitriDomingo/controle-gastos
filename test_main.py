@@ -20,10 +20,12 @@ def test_texto_para_centavos():
     texto_a = texto_para_centavos("25")
     texto_b = texto_para_centavos("25,10")
     texto_c = texto_para_centavos(" 25,5 ")
+    texto_d = texto_para_centavos("25,3")
 
     assert texto_a == 2500
     assert texto_b == 2510
     assert texto_c == 2550
+    assert texto_d == 2530
 
 
 def test_texto_para_centavos_invalido():
@@ -34,7 +36,10 @@ def test_texto_para_centavos_invalido():
         texto_para_centavos("25,-5")
 
     with pytest.raises(ValueError):
-            texto_para_centavos("25,")
+        texto_para_centavos("-10")
+
+    with pytest.raises(ValueError):
+        texto_para_centavos("25,")
 
     with pytest.raises(ValueError):
         texto_para_centavos("0")
