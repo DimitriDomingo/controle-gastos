@@ -43,3 +43,6 @@ def test_texto_para_centavos_invalido():
 
     with pytest.raises(ValueError):
         texto_para_centavos("0")
+
+    with pytest.raises(ValueError, match="formato"):
+        texto_para_centavos("abc")
