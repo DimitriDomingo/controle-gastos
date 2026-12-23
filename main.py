@@ -14,13 +14,12 @@ def texto_para_centavos(texto):
     
     if len(lista_texto) == 1:
         inteiro = int(texto)
-        centavos = inteiro * 100
-        total_centavos = centavos
+        total_centavos = inteiro * 100
 
     else:
         if len(lista_texto[1]) > 2:
             raise ValueError("Centavos devem conter no máximo 2 dígitos")
-        if not lista_texto[0].isdigit() or not lista_texto[1].isdigit():
+        if not lista_texto[1].isdigit():
             raise ValueError("Valor inválido. Use o formato 25 ou 25,50")
         
         if len(lista_texto[1]) == 1:
@@ -41,11 +40,9 @@ def ler_valor():
     while True:
         texto = input("Digite o valor gasto: ")
         try:
-            texto_em_centavos = texto_para_centavos(texto)
+            centavos = texto_para_centavos(texto)
 
-            return texto_em_centavos
-
-            break
+            return centavos
 
         except ValueError as erro:
             print(erro)
