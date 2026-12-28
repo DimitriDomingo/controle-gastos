@@ -6,6 +6,7 @@ from database import (
     adicionar_categoria,
     adicionar_gasto,
     listar_gastos,
+    listar_categorias,
     total_por_categoria,
 )
 
@@ -101,9 +102,15 @@ def opcao_adicionar_categoria():
 
 
 def opcao_adicionar_gasto():
+    categorias = listar_categorias(CAMINHO_BANCO)
+    if not categorias:
+        print("Nenhuma categoria cadastrada")
+        return
     descricao = ler_texto("Descrição: ")
     valor = ler_valor()
     data = ler_data()
+    for id_categoria, nome in categorias:
+        print(f"{id_categoria} | {nome}")
     categoria_id = ler_inteiro("Id da categoria: ")
     try:
         adicionar_gasto(CAMINHO_BANCO, descricao, valor, data, categoria_id)
