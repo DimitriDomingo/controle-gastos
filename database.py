@@ -59,6 +59,20 @@ def adicionar_gasto(caminho_banco, descricao, valor, data, categoria_id):
     return novo_id
 
 
+def listar_categorias(caminho_banco):
+    conn = conectar(caminho_banco)
+    try:
+        cursor = conn.execute("""SELECT categorias.id,
+                            categorias.nome
+                            FROM categorias
+                            ORDER BY categorias.nome""")
+        lista_categorias = cursor.fetchall()
+    finally:
+        conn.close()
+
+    return lista_categorias
+
+
 def listar_gastos(caminho_banco):
     conn = conectar(caminho_banco)
     try:
