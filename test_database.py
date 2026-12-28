@@ -4,6 +4,7 @@ from database import (
     adicionar_gasto,
     listar_gastos,
     total_por_categoria,
+    listar_categorias,
 )
 import sqlite3
 import pytest
@@ -60,6 +61,16 @@ def test_adicionar_gasto_categoria_inexistente(tmp_path):
 
     with pytest.raises(sqlite3.IntegrityError):
         adicionar_gasto(caminho, "Gasolina", 25000, "2026-12-16", 1)
+
+
+def test_listar_categorias(tmp_path):
+    caminho = tmp_path / "teste.db"
+    criar_tabelas(caminho_banco=caminho)
+    adicionar_categoria(caminho, "Transporte")
+    adicionar_categoria(caminho, "Mercado")
+    lista_categorias = listar_categorias(caminho_banco=caminho)
+
+    assert lista_categorias == [(2, "Mercado"), (1, "Transporte")]
 
 
 def test_listar_gastos(tmp_path):
