@@ -25,6 +25,9 @@ def texto_para_centavos(texto):
     texto = texto.strip()
     lista_texto = texto.split(",")
     if not lista_texto[0].isdigit():
+        raise ValueError("Valor inválido. Use o formato 25 ou 25,50")
+
+    if len(lista_texto) > 2:
         raise ValueError("Valor inválido. Use o formato 25 ou 25,50") 
     
     if len(lista_texto) == 1:
@@ -78,8 +81,8 @@ def ler_data():
         if texto == "":
             return date.today().isoformat()
         try:
-            date.fromisoformat(texto)
-            return texto
+            data = date.fromisoformat(texto)
+            return data.isoformat()
         except ValueError:
             print("Data inválida. Use o formato 2026-12-23")
 
