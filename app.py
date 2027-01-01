@@ -1,12 +1,14 @@
 from flask import Flask
 from database import listar_gastos, criar_tabelas
 
-CAMINHO_BANCO = "gastos.db"
-
-criar_tabelas(CAMINHO_BANCO)
 
 app = Flask(__name__)
 
+app.config["CAMINHO_BANCO"] = "gastos.db"
+
+caminho_banco = app.config["CAMINHO_BANCO"]
+
+criar_tabelas(caminho_banco)
 
 @app.route("/", methods=["GET"])
 def home():
@@ -15,10 +17,11 @@ def home():
 
 @app.route("/gastos", methods=["GET"])
 def gastos():
-    lista_gastos = listar_gastos(caminho_banco=CAMINHO_BANCO)
+    caminho_banco = app.config["CAMINHO_BANCO"]
+    lista_gastos = listar_gastos(caminho_banco)
 
     resultado = []
 
-    for  id_gasto, descricao, valor, data, categoria in lista_gastos:
+    for id_gasto, descricao, valor, data, categoria in lista_gastos:
         resultado.append({"id": id_gasto, "descricao": descricao, "valor": valor, "data": data, "categoria": categoria})
     return resultado
